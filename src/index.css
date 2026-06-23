@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-black text-zinc-200 min-h-screen antialiased selection:bg-violet-500/35 selection:text-white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    @apply tracking-tight font-bold text-white;
+  }
+  
+  .mono-data {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom premium dark-theme scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a; /* zinc-800 */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed; /* violet-600 */
+}
+
+/* Subtle grid pattern background inspired by Vercel / Linear */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Magnetic glass and card definitions */
+.saas-card {
+  @apply bg-zinc-900/30 border border-zinc-800/80 rounded-[24px] backdrop-blur-sm transition-all duration-300;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.03);
+}
+
+.saas-card:hover {
+  @apply border-zinc-700/80 bg-zinc-900/50 -translate-y-0.5;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.saas-glass {
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Floating animation definitions for badges */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.5deg); }
+}
+
+@keyframes float-medium {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-0.5deg); }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 4.5s ease-in-out infinite;
+}
+
+/* Laser sweep animation for dropzone scanning */
+@keyframes scan-sweep {
+  0% { top: 0%; opacity: 0.1; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { top: 100%; opacity: 0.1; }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2.5s ease-in-out infinite;
+}
+
